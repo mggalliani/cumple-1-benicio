@@ -1,0 +1,1466 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>¡Benicio cumple 1 año!</title>
+
+  <!-- Google Fonts: Fredoka (títulos) y Nunito (textos) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Fredoka', 'sans-serif'],
+            body: ['Nunito', 'sans-serif'],
+          },
+          colors: {
+            crema: '#FAF7F2',
+            bosque: '#4E6E58',
+            bosqueClaro: '#7A9B76',
+            terracota: '#D47A53',
+            terracotaOscura: '#BC613A',
+            marron: '#5C4033',
+            marronClaro: '#8B6852',
+            arena: '#EFE6D8',
+            celeste: '#E3F0F7',
+          },
+          boxShadow: {
+            suave: '0 10px 30px -10px rgba(92, 64, 51, 0.14)',
+            polaroid: '0 8px 20px -6px rgba(78, 110, 88, 0.22)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: 'Nunito', sans-serif;
+      background-color: #FAF7F2;
+      color: #5C4033;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+    h1, h2, h3, .font-display {
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    /* Carrusel sólido con flexbox y transición suave */
+    .carousel-viewport {
+      overflow: hidden;
+      position: relative;
+      width: 100%;
+    }
+    .carousel-track {
+      display: flex;
+      transition: transform 0.35s ease;
+      will-change: transform;
+    }
+    .carousel-slide {
+      min-width: 100%;
+      box-sizing: border-box;
+      flex-shrink: 0;
+      padding: 0.5rem 0.75rem;
+    }
+
+    /* Canvas del juego */
+    #gameCanvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    /* Botones táctiles */
+    .touch-btn {
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: manipulation;
+    }
+    .touch-btn:active {
+      transform: scale(0.95);
+    }
+  </style>
+</head>
+<body class="bg-crema text-marron antialiased selection:bg-bosqueClaro/30">
+
+  <!-- =========================================================
+       SECCIÓN 1: ENCABEZADO, PORTADA, CUENTA REGRESIVA E INFO
+       ========================================================= -->
+  <header class="relative overflow-hidden bg-gradient-to-b from-celeste via-[#F3EFE6] to-crema pt-8 pb-10 px-4">
+    <div class="max-w-xl mx-auto text-center">
+
+      <!-- Título y subtítulo principal -->
+      <h1 class="font-display text-4xl sm:text-5xl font-bold text-marron leading-tight tracking-tight">
+        ¡Benicio cumple <span class="text-terracota">1 año</span>!
+      </h1>
+      <p class="mt-3 text-base sm:text-lg text-[#665448] font-semibold max-w-md mx-auto leading-relaxed">
+        Nos juntamos para festejar el primer año de vida y nos gustaría compartirlo con vos.
+      </p>
+
+      <!-- Imagen de portada (editable mediante HERO_IMAGE_URL; por defecto SVG nórdico plano) -->
+      <div id="heroMediaContainer" class="mt-6 mb-6 mx-auto max-w-lg rounded-3xl overflow-hidden bg-celeste border-2 border-white shadow-suave">
+        <svg id="heroSvg" viewBox="0 0 600 280" class="w-full h-auto block" role="img" aria-label="Ilustración infantil nórdica de montañas nevadas, bosque de pinos, lago azul y cuatro animales del bosque: zorro, oso, ciervo y mapache">
+          <!-- Cielo -->
+          <rect width="600" height="280" fill="#E3F0F7"/>
+          <!-- Sol -->
+          <circle cx="485" cy="52" r="24" fill="#FBE39E"/>
+          <!-- Nubes -->
+          <path d="M85,54 H155 C164,54 170,48 170,41 C170,35 165,30 158,30 C155,22 146,18 137,21 C131,17 121,19 117,26 C111,25 104,28 102,34 C93,35 85,41 85,48 Z" fill="#FFFFFF" opacity="0.9"/>
+          <path d="M405,62 H460 C467,62 472,57 472,52 C472,47 468,43 463,43 C460,37 453,34 446,36 C441,33 433,35 430,40 C425,39 419,42 418,47 C411,48 405,52 405,58 Z" fill="#FFFFFF" opacity="0.85"/>
+
+          <!-- Montañas nevadas -->
+          <path d="M-10,165 L120,62 L250,165 Z" fill="#B6CFE0"/>
+          <path d="M120,62 L152,88 L136,93 L120,82 L104,93 L88,88 Z" fill="#FAF7F2"/>
+
+          <path d="M150,165 L305,40 L465,165 Z" fill="#9BBAD0"/>
+          <path d="M305,40 L345,73 L327,80 L305,66 L283,80 L265,73 Z" fill="#FAF7F2"/>
+
+          <path d="M365,165 L495,70 L620,165 Z" fill="#B6CFE0"/>
+          <path d="M495,70 L525,94 L511,99 L495,88 L479,99 L465,94 Z" fill="#FAF7F2"/>
+
+          <!-- Bosque de pinos -->
+          <g fill="#7A9B76">
+            <polygon points="40,168 20,122 60,122"/>
+            <polygon points="85,168 62,110 108,110"/>
+            <polygon points="135,168 118,128 152,128"/>
+            <polygon points="455,168 438,126 472,126"/>
+            <polygon points="505,168 482,108 528,108"/>
+            <polygon points="555,168 534,118 576,118"/>
+          </g>
+          <g fill="#4E6E58">
+            <polygon points="62,168 46,132 78,132"/>
+            <polygon points="175,168 162,138 188,138"/>
+            <polygon points="415,168 400,136 430,136"/>
+            <polygon points="530,168 512,130 548,130"/>
+          </g>
+
+          <!-- Lago azul con reflejos -->
+          <rect x="0" y="160" width="600" height="72" fill="#A9D2E6"/>
+          <polygon points="180,160 305,212 430,160" fill="#96C3D9" opacity="0.55"/>
+          <g stroke="#E3F2FA" stroke-width="2.5" stroke-linecap="round" opacity="0.85">
+            <line x1="210" y1="176" x2="295" y2="176"/>
+            <line x1="255" y1="188" x2="365" y2="188"/>
+            <line x1="175" y1="198" x2="245" y2="198"/>
+            <line x1="330" y1="204" x2="410" y2="204"/>
+          </g>
+
+          <!-- Pradera -->
+          <path d="M0,202 Q140,188 260,214 T600,198 L600,280 L0,280 Z" fill="#99B791"/>
+          <path d="M0,225 Q180,210 340,226 T600,218 L600,280 L0,280 Z" fill="#7E9E77"/>
+
+          <!-- 1. Zorro -->
+          <g transform="translate(88, 178)">
+            <path d="M-24,62 Q-42,40 -22,28 Q-8,36 -10,60 Z" fill="#E3864B"/>
+            <path d="M-29,39 Q-26,30 -20,30 Q-17,36 -21,42 Z" fill="#FAF7F2"/>
+            <path d="M-12,68 Q-12,34 8,34 Q28,34 28,68 Z" fill="#E3864B"/>
+            <path d="M-2,68 Q-2,44 8,44 Q18,44 18,68 Z" fill="#F6DFC4"/>
+            <polygon points="-10,16 -4,-6 8,12" fill="#E3864B"/>
+            <polygon points="-5,12 -3,1 3,10" fill="#F6DFC4"/>
+            <polygon points="26,16 20,-6 8,12" fill="#E3864B"/>
+            <polygon points="21,12 19,1 13,10" fill="#F6DFC4"/>
+            <ellipse cx="8" cy="22" rx="22" ry="17" fill="#E3864B"/>
+            <path d="M-13,24 Q8,38 29,24 Q20,39 8,39 Q-4,39 -13,24 Z" fill="#F6DFC4"/>
+            <circle cx="-1" cy="21" r="2.4" fill="#3D2B1F"/>
+            <circle cx="17" cy="21" r="2.4" fill="#3D2B1F"/>
+            <ellipse cx="8" cy="27" rx="3.4" ry="2.4" fill="#3D2B1F"/>
+          </g>
+
+          <!-- 2. Oso -->
+          <g transform="translate(222, 174)">
+            <path d="M-22,74 Q-22,36 8,36 Q38,36 38,74 Z" fill="#9C6B43"/>
+            <ellipse cx="8" cy="60" rx="14" ry="13" fill="#E8D2B8"/>
+            <ellipse cx="-14" cy="54" rx="7" ry="11" transform="rotate(20 -14 54)" fill="#9C6B43"/>
+            <ellipse cx="30" cy="54" rx="7" ry="11" transform="rotate(-20 30 54)" fill="#9C6B43"/>
+            <circle cx="-11" cy="8" r="9.5" fill="#9C6B43"/>
+            <circle cx="-11" cy="8" r="5" fill="#E8D2B8"/>
+            <circle cx="27" cy="8" r="9.5" fill="#9C6B43"/>
+            <circle cx="27" cy="8" r="5" fill="#E8D2B8"/>
+            <ellipse cx="8" cy="22" rx="24" ry="21" fill="#9C6B43"/>
+            <ellipse cx="8" cy="29" rx="11" ry="8.5" fill="#FAF7F2"/>
+            <ellipse cx="8" cy="26" rx="4.2" ry="3" fill="#3D2B1F"/>
+            <path d="M4,31 Q8,35 12,31" stroke="#3D2B1F" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+            <circle cx="-3" cy="19" r="2.6" fill="#3D2B1F"/>
+            <circle cx="19" cy="19" r="2.6" fill="#3D2B1F"/>
+          </g>
+
+          <!-- 3. Ciervo -->
+          <g transform="translate(362, 168)">
+            <path d="M-12,78 Q-12,42 8,42 Q28,42 28,78 Z" fill="#C98A55"/>
+            <ellipse cx="8" cy="64" rx="10" ry="12" fill="#F6DFC4"/>
+            <circle cx="-2" cy="52" r="2.4" fill="#FAF7F2"/>
+            <circle cx="18" cy="54" r="2.2" fill="#FAF7F2"/>
+            <circle cx="14" cy="47" r="1.8" fill="#FAF7F2"/>
+            <path d="M-2,6 L-8,-10 M-6,-3 L-13,-5" stroke="#E8D2B8" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M18,6 L24,-10 M22,-3 L29,-5" stroke="#E8D2B8" stroke-width="3.5" stroke-linecap="round"/>
+            <ellipse cx="-12" cy="16" rx="9.5" ry="5" transform="rotate(-22 -12 16)" fill="#C98A55"/>
+            <ellipse cx="-12" cy="16" rx="5.5" ry="2.6" transform="rotate(-22 -12 16)" fill="#F6DFC4"/>
+            <ellipse cx="28" cy="16" rx="9.5" ry="5" transform="rotate(22 28 16)" fill="#C98A55"/>
+            <ellipse cx="28" cy="16" rx="5.5" ry="2.6" transform="rotate(22 28 16)" fill="#F6DFC4"/>
+            <ellipse cx="8" cy="25" rx="20" ry="18" fill="#C98A55"/>
+            <path d="M-10,27 Q8,42 26,27 Q20,42 8,43 Q-4,42 -10,27 Z" fill="#F6DFC4"/>
+            <circle cx="-1" cy="24" r="2.4" fill="#3D2B1F"/>
+            <circle cx="17" cy="24" r="2.4" fill="#3D2B1F"/>
+            <ellipse cx="8" cy="31" rx="3.4" ry="2.4" fill="#3D2B1F"/>
+          </g>
+
+          <!-- 4. Mapache -->
+          <g transform="translate(490, 180)">
+            <path d="M26,58 Q46,42 36,24 Q24,30 22,52 Z" fill="#7D7B78"/>
+            <path d="M28,44 L39,38 M26,35 L36,30" stroke="#4D4B49" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M-14,66 Q-14,34 6,34 Q26,34 26,66 Z" fill="#7D7B78"/>
+            <ellipse cx="6" cy="54" rx="11" ry="11" fill="#D5D2CE"/>
+            <polygon points="-12,14 -6,-4 4,10" fill="#9A9793"/>
+            <polygon points="-8,11 -5,1 0,9" fill="#FAF7F2"/>
+            <polygon points="24,14 18,-4 8,10" fill="#9A9793"/>
+            <polygon points="20,11 17,1 12,9" fill="#FAF7F2"/>
+            <ellipse cx="6" cy="21" rx="22" ry="17" fill="#9A9793"/>
+            <ellipse cx="-4" cy="21" rx="8.5" ry="6.5" fill="#595755"/>
+            <ellipse cx="16" cy="21" rx="8.5" ry="6.5" fill="#595755"/>
+            <ellipse cx="6" cy="28" rx="9.5" ry="7.5" fill="#FAF7F2"/>
+            <ellipse cx="6" cy="26" rx="3.4" ry="2.4" fill="#3D2B1F"/>
+            <circle cx="-4" cy="21" r="2.3" fill="#2A2827"/>
+            <circle cx="16" cy="21" r="2.3" fill="#2A2827"/>
+            <circle cx="-4.8" cy="20.2" r="0.8" fill="#FFFFFF"/>
+            <circle cx="15.2" cy="20.2" r="0.8" fill="#FFFFFF"/>
+          </g>
+        </svg>
+      </div>
+
+      <!-- Cuenta regresiva -->
+      <div class="mb-7">
+        <p class="font-display text-sm uppercase tracking-wider text-bosque mb-2.5">
+          ⏳ Cuenta regresiva para el festejo
+        </p>
+        <div id="countdownGrid" class="grid grid-cols-4 gap-2 sm:gap-3 max-w-md mx-auto">
+          <div class="bg-white rounded-2xl p-2.5 sm:p-3 border border-arena shadow-sm">
+            <div id="cd-days" class="font-display text-2xl sm:text-3xl font-bold text-terracota">00</div>
+            <div class="text-xs font-bold text-[#7A685B] uppercase">Días</div>
+          </div>
+          <div class="bg-white rounded-2xl p-2.5 sm:p-3 border border-arena shadow-sm">
+            <div id="cd-hours" class="font-display text-2xl sm:text-3xl font-bold text-marron">00</div>
+            <div class="text-xs font-bold text-[#7A685B] uppercase">Horas</div>
+          </div>
+          <div class="bg-white rounded-2xl p-2.5 sm:p-3 border border-arena shadow-sm">
+            <div id="cd-mins" class="font-display text-2xl sm:text-3xl font-bold text-bosque">00</div>
+            <div class="text-xs font-bold text-[#7A685B] uppercase">Min</div>
+          </div>
+          <div class="bg-white rounded-2xl p-2.5 sm:p-3 border border-arena shadow-sm">
+            <div id="cd-secs" class="font-display text-2xl sm:text-3xl font-bold text-marronClaro">00</div>
+            <div class="text-xs font-bold text-[#7A685B] uppercase">Seg</div>
+          </div>
+        </div>
+        <p id="countdownDoneMsg" class="hidden font-display text-xl text-terracota font-bold mt-2 bg-white rounded-2xl py-3 px-5 border border-arena shadow-sm inline-block">
+          🎉 ¡Hoy festejamos! 🎂
+        </p>
+      </div>
+
+      <!-- Tarjeta con datos del evento y los 2 únicos botones -->
+      <div class="bg-white rounded-3xl p-5 sm:p-7 border-2 border-arena shadow-suave text-left">
+        <h2 class="font-display text-xl sm:text-2xl font-bold text-marron text-center mb-5">
+          📍 ¿Cuándo y dónde nos encontramos?
+        </h2>
+
+        <div class="space-y-3.5 text-sm sm:text-base">
+          <div class="flex items-start gap-3.5 bg-crema rounded-2xl p-3.5 border border-arena/80">
+            <div class="w-10 h-10 rounded-xl bg-bosqueClaro/20 text-bosque flex items-center justify-center shrink-0 text-xl">
+              📅
+            </div>
+            <div>
+              <p class="text-xs font-bold uppercase tracking-wide text-bosque">Día</p>
+              <p class="font-display text-lg text-marron font-semibold">Domingo 03 de enero de 2027</p>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-3.5 bg-crema rounded-2xl p-3.5 border border-arena/80">
+            <div class="w-10 h-10 rounded-xl bg-terracota/15 text-terracotaOscura flex items-center justify-center shrink-0 text-xl">
+              🕐
+            </div>
+            <div>
+              <p class="text-xs font-bold uppercase tracking-wide text-terracotaOscura">Horario</p>
+              <p class="font-display text-lg text-marron font-semibold">13:00 a 16:00 hs</p>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-3.5 bg-crema rounded-2xl p-3.5 border border-arena/80">
+            <div class="w-10 h-10 rounded-xl bg-celeste text-[#3B6B8A] flex items-center justify-center shrink-0 text-xl">
+              🏡
+            </div>
+            <div>
+              <p class="text-xs font-bold uppercase tracking-wide text-[#3B6B8A]">Dirección</p>
+              <p class="font-display text-lg text-marron font-semibold">Gualeguaychú 2382, CABA</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Solo 2 botones: Google Maps y Google Calendar -->
+        <div class="mt-6 flex flex-col gap-3">
+          <a
+            href="https://maps.app.goo.gl/kagWJRgZ39FLWsbp8?g_st=ac"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="touch-btn w-full inline-flex items-center justify-center gap-2.5 bg-bosque hover:bg-[#3F5B48] text-white font-display font-semibold text-base sm:text-lg py-3.5 px-5 rounded-2xl shadow-md transition"
+          >
+            <span>🗺️</span> Cómo llegar (Google Maps)
+          </a>
+
+          <a
+            href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Cumplea%C3%B1os+de+1+a%C3%B1o+de+Benicio&dates=20270103T160000Z/20270103T190000Z&location=Gualeguaych%C3%BA+2382%2C+CABA&details=Nos+juntamos+para+festejar+el+primer+a%C3%B1o+de+vida+de+Benicio.+C%C3%B3mo+llegar%3A+https%3A%2F%2Fmaps.app.goo.gl%2FkagWJRgZ39FLWsbp8%3Fg_st%3Dac"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="touch-btn w-full inline-flex items-center justify-center gap-2.5 bg-terracota hover:bg-terracotaOscura text-white font-display font-semibold text-base sm:text-lg py-3.5 px-5 rounded-2xl shadow-md transition"
+          >
+            <span>📅</span> Agendar en Google Calendar
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-xl mx-auto px-4 pb-16 space-y-10">
+
+    <!-- =========================================================
+         SECCIÓN 2: CONFIRMACIÓN DE ASISTENCIA (RSVP)
+         ========================================================= -->
+    <section id="confirmar" class="bg-white rounded-3xl p-5 sm:p-7 border-2 border-arena shadow-suave">
+      <div class="text-center mb-6">
+        <span class="inline-block bg-terracota/15 text-terracotaOscura font-display text-xs uppercase tracking-wider px-3.5 py-1 rounded-full mb-2">
+          RSVP
+        </span>
+        <h2 class="font-display text-2xl sm:text-3xl font-bold text-marron">
+          Confirmá tu asistencia 🐻
+        </h2>
+        <p class="text-sm sm:text-base text-[#6E5C50] mt-1.5">
+          Completá tus datos para organizar todo de la mejor manera.
+        </p>
+      </div>
+
+      <form id="rsvpForm" class="space-y-4" novalidate>
+        <!-- Nombre y apellido -->
+        <div>
+          <label for="nombre" class="block font-display text-sm font-semibold text-marron mb-1.5">
+            Nombre y apellido <span class="text-terracota">*</span>
+          </label>
+          <input
+            type="text"
+            id="nombre"
+            name="nombre"
+            required
+            placeholder="Ej: Laura Gómez"
+            class="w-full rounded-2xl border-2 border-arena bg-crema/70 px-4 py-3 text-base focus:outline-none focus:border-bosqueClaro transition"
+          />
+          <p id="nombreError" class="hidden text-xs font-bold text-terracotaOscura mt-1.5">
+            Por favor, escribí tu nombre y apellido.
+          </p>
+        </div>
+
+        <!-- Selector táctil de asistencia -->
+        <div>
+          <span class="block font-display text-sm font-semibold text-marron mb-1.5">
+            ¿Venís al festejo? <span class="text-terracota">*</span>
+          </span>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <label class="cursor-pointer">
+              <input type="radio" name="asistencia" value="Confirmado" checked class="peer sr-only" />
+              <div class="touch-btn rounded-2xl border-2 border-arena bg-crema/60 py-3.5 px-4 text-center font-display font-semibold text-marron peer-checked:border-bosque peer-checked:bg-bosqueClaro/20 peer-checked:text-bosque transition">
+                🎉 Sí, confirmo asistencia
+              </div>
+            </label>
+            <label class="cursor-pointer">
+              <input type="radio" name="asistencia" value="No asiste" class="peer sr-only" />
+              <div class="touch-btn rounded-2xl border-2 border-arena bg-crema/60 py-3.5 px-4 text-center font-display font-semibold text-marron peer-checked:border-terracota peer-checked:bg-terracota/15 peer-checked:text-terracotaOscura transition">
+                💛 No puedo asistir
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <!-- Contadores táctiles con botones grandes - y + -->
+        <div id="invitadosBox" class="space-y-4 bg-crema/80 rounded-2xl p-4 border border-arena transition-all duration-300">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <!-- Stepper Adultos -->
+            <div class="bg-white rounded-2xl p-3.5 border border-arena/80">
+              <span class="block font-display text-sm font-semibold text-marron text-center mb-2">
+                Adultos
+              </span>
+              <div class="flex items-center justify-between gap-2">
+                <button
+                  type="button"
+                  id="btnAdultosMinus"
+                  aria-label="Restar un adulto"
+                  class="touch-btn w-12 h-12 rounded-xl bg-arena hover:bg-[#E4D5BF] text-marron font-display text-2xl font-bold flex items-center justify-center transition"
+                >
+                  −
+                </button>
+                <span id="adultosDisplay" class="font-display text-2xl font-bold text-marron min-w-[2.5rem] text-center">1</span>
+                <button
+                  type="button"
+                  id="btnAdultosPlus"
+                  aria-label="Sumar un adulto"
+                  class="touch-btn w-12 h-12 rounded-xl bg-bosque hover:bg-[#3F5B48] text-white font-display text-2xl font-bold flex items-center justify-center transition"
+                >
+                  +
+                </button>
+              </div>
+            </div>
+
+            <!-- Stepper Niños -->
+            <div class="bg-white rounded-2xl p-3.5 border border-arena/80">
+              <span class="block font-display text-sm font-semibold text-marron text-center mb-2">
+                Niños
+              </span>
+              <div class="flex items-center justify-between gap-2">
+                <button
+                  type="button"
+                  id="btnNinosMinus"
+                  aria-label="Restar un niño"
+                  class="touch-btn w-12 h-12 rounded-xl bg-arena hover:bg-[#E4D5BF] text-marron font-display text-2xl font-bold flex items-center justify-center transition"
+                >
+                  −
+                </button>
+                <span id="ninosDisplay" class="font-display text-2xl font-bold text-marron min-w-[2.5rem] text-center">0</span>
+                <button
+                  type="button"
+                  id="btnNinosPlus"
+                  aria-label="Sumar un niño"
+                  class="touch-btn w-12 h-12 rounded-xl bg-bosque hover:bg-[#3F5B48] text-white font-display text-2xl font-bold flex items-center justify-center transition"
+                >
+                  +
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Resumen dinámico de total -->
+          <div class="flex items-center justify-between bg-white rounded-xl px-4 py-2.5 border border-arena/80">
+            <span class="text-sm font-bold text-[#6E5C50]">Resumen:</span>
+            <span id="totalResumen" class="font-display text-lg font-bold text-bosque">Total: 1 persona</span>
+          </div>
+
+          <!-- Nombres de acompañantes -->
+          <div>
+            <label for="acompanantes" class="block font-display text-sm font-semibold text-marron mb-1">
+              Nombres de acompañantes <span class="text-xs font-body font-normal text-[#8C7B6E]">(opcional)</span>
+            </label>
+            <input
+              type="text"
+              id="acompanantes"
+              name="acompanantes"
+              placeholder="Ej: Martín y Sofía"
+              class="w-full rounded-xl border-2 border-arena bg-white px-3.5 py-2.5 text-sm sm:text-base focus:outline-none focus:border-bosqueClaro"
+            />
+          </div>
+        </div>
+
+        <!-- Comentarios o restricciones alimentarias -->
+        <div>
+          <label for="comentarios" class="block font-display text-sm font-semibold text-marron mb-1.5">
+            Comentarios o restricciones alimentarias <span class="text-xs font-body font-normal text-[#8C7B6E]">(opcional)</span>
+          </label>
+          <textarea
+            id="comentarios"
+            name="comentarios"
+            rows="3"
+            placeholder="Ej: Sin TACC, vegetariano, alergias o un mensaje para Benicio..."
+            class="w-full rounded-2xl border-2 border-arena bg-crema/70 px-4 py-3 text-sm sm:text-base focus:outline-none focus:border-bosqueClaro transition"
+          ></textarea>
+        </div>
+
+        <!-- Botón enviar -->
+        <button
+          type="submit"
+          id="btnSubmitRsvp"
+          class="touch-btn w-full bg-bosque hover:bg-[#3F5B48] text-white font-display font-semibold text-lg py-3.5 px-6 rounded-2xl shadow-md transition flex items-center justify-center gap-2 disabled:opacity-60"
+        >
+          <span>💌</span> Enviar confirmación
+        </button>
+      </form>
+
+      <!-- Mensaje de éxito -->
+      <div id="rsvpSuccess" class="hidden mt-5 rounded-2xl bg-bosqueClaro/15 border-2 border-bosqueClaro/40 p-5 text-center">
+        <div class="text-4xl mb-2">🐻🎉</div>
+        <h3 class="font-display text-xl font-bold text-bosque">¡Gracias por confirmar!</h3>
+        <p id="rsvpSuccessText" class="text-sm sm:text-base text-marron mt-1 font-semibold"></p>
+        <p id="rsvpPreviewNote" class="hidden text-xs text-[#6E5C50] mt-3 bg-white/90 rounded-xl p-2.5 border border-arena">
+          Modo vista previa: cuando pegues tu URL en <code>GOOGLE_SCRIPT_URL</code>, cada respuesta se guardará automáticamente en tu hoja de cálculo de Google Drive.
+        </p>
+        <button
+          type="button"
+          id="btnResetRsvp"
+          class="mt-4 inline-flex items-center gap-1.5 text-sm font-display font-semibold text-bosque underline underline-offset-4"
+        >
+          Enviar otra respuesta
+        </button>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECCIÓN 3: CARRUSEL DE 13 FOTOS (NACIMIENTO + 12 MESES)
+         ========================================================= -->
+    <section id="galeria" class="bg-white rounded-3xl p-5 sm:p-7 border-2 border-arena shadow-suave">
+      <div class="text-center mb-4">
+        <span class="inline-block bg-celeste text-[#3B6B8A] font-display text-xs uppercase tracking-wider px-3.5 py-1 rounded-full mb-2">
+          Recuerdos
+        </span>
+        <h2 class="font-display text-2xl sm:text-3xl font-bold text-marron">
+          Un año de aventuras 📸
+        </h2>
+        <p class="text-sm sm:text-base text-[#6E5C50] mt-1">
+          Deslizá o usá las flechas para recorrer cada mes de Benicio.
+        </p>
+      </div>
+
+      <!-- Contenedor del carrusel -->
+      <div class="relative">
+        <div id="carouselViewport" class="carousel-viewport rounded-2xl">
+          <div id="carouselTrack" class="carousel-track">
+            <!-- Los 13 slides se generan desde FOTOS_BENICIO -->
+          </div>
+        </div>
+
+        <!-- Botones Prev / Next y contador -->
+        <div class="flex flex-col items-center gap-3 mt-4">
+          <div class="flex items-center justify-center gap-4">
+            <button
+              type="button"
+              id="btnPrevPhoto"
+              aria-label="Foto anterior"
+              class="touch-btn w-12 h-12 rounded-full bg-crema border-2 border-arena shadow-sm flex items-center justify-center text-marron hover:bg-arena text-2xl font-bold leading-none transition"
+            >
+              ‹
+            </button>
+            <span id="photoIndicator" class="font-display text-base font-bold text-marron min-w-[70px] text-center">
+              1 / 13
+            </span>
+            <button
+              type="button"
+              id="btnNextPhoto"
+              aria-label="Foto siguiente"
+              class="touch-btn w-12 h-12 rounded-full bg-crema border-2 border-arena shadow-sm flex items-center justify-center text-marron hover:bg-arena text-2xl font-bold leading-none transition"
+            >
+              ›
+            </button>
+          </div>
+
+          <!-- Barra de progreso animada -->
+          <div class="w-56 h-2.5 bg-arena rounded-full overflow-hidden">
+            <div id="photoProgressBar" class="h-full bg-bosque rounded-full transition-all duration-300" style="width: 7.69%;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECCIÓN 4: MINI-JUEGO INTERACTIVO DE BENICIO
+         ========================================================= -->
+    <section id="juego" class="bg-white rounded-3xl p-4 sm:p-6 border-2 border-arena shadow-suave">
+      <div class="text-center mb-4">
+        <span class="inline-block bg-bosqueClaro/20 text-bosque font-display text-xs uppercase tracking-wider px-3.5 py-1 rounded-full mb-2">
+          Mini-juego
+        </span>
+        <h2 class="font-display text-2xl sm:text-3xl font-bold text-marron leading-snug">
+          ¡Ayudá a Benicio en el bosque! 🎂🌲
+        </h2>
+        <p class="text-xs sm:text-sm text-[#6E5C50] mt-1">
+          Mové a Benicio deslizando el dedo sobre el juego, con los botones o con las flechas del teclado.
+        </p>
+      </div>
+
+      <!-- Barra de estado del juego -->
+      <div class="grid grid-cols-4 gap-2 mb-3 text-center">
+        <div class="bg-crema rounded-2xl py-2 px-1.5 border border-arena">
+          <div class="text-[11px] font-bold uppercase text-[#7A685B]">Puntos</div>
+          <div id="hudScore" class="font-display text-lg sm:text-xl font-bold text-terracota">0</div>
+        </div>
+        <div class="bg-crema rounded-2xl py-2 px-1.5 border border-arena">
+          <div class="text-[11px] font-bold uppercase text-[#7A685B]">Tiempo</div>
+          <div id="hudTime" class="font-display text-lg sm:text-xl font-bold text-bosque">30s</div>
+        </div>
+        <div class="bg-crema rounded-2xl py-2 px-1.5 border border-arena">
+          <div class="text-[11px] font-bold uppercase text-[#7A685B]">Récord</div>
+          <div id="hudBest" class="font-display text-lg sm:text-xl font-bold text-marron">0</div>
+        </div>
+        <button
+          type="button"
+          id="btnToggleSound"
+          class="touch-btn bg-crema hover:bg-arena rounded-2xl py-2 px-1.5 border border-arena flex flex-col items-center justify-center transition"
+          aria-label="Activar o silenciar sonido"
+        >
+          <span id="soundIcon" class="text-lg leading-none">🔊</span>
+          <span id="soundLabel" class="text-[11px] font-bold text-marron mt-0.5">ON</span>
+        </button>
+      </div>
+
+      <!-- Contenedor responsive del Canvas -->
+      <div
+        id="gameContainer"
+        class="relative w-full h-[380px] sm:h-[420px] rounded-3xl overflow-hidden border-2 border-bosqueClaro/30 bg-gradient-to-b from-celeste to-[#E3EEDB] shadow-inner"
+      >
+        <canvas id="gameCanvas"></canvas>
+
+        <!-- Pantalla de Inicio -->
+        <div id="gameStartOverlay" class="absolute inset-0 bg-[#4A3B32]/45 backdrop-blur-[2px] flex items-center justify-center p-4">
+          <div class="bg-crema rounded-3xl p-5 max-w-xs w-full text-center shadow-xl border-2 border-white">
+            <div class="text-4xl mb-2">🐻🧺✨</div>
+            <h3 class="font-display text-xl font-bold text-marron">¿Listo para jugar?</h3>
+            <p class="text-xs sm:text-sm text-[#665448] mt-1.5 leading-relaxed">
+              Tenés <strong>30 segundos</strong> para atajar tesoros del bosque y tortas de cumpleaños (+25). ¡Evitá la lluvia y los troncos (-10)!
+            </p>
+            <button
+              type="button"
+              id="btnStartGame"
+              class="touch-btn mt-4 w-full bg-terracota hover:bg-terracotaOscura text-white font-display font-bold text-lg py-3 px-5 rounded-2xl shadow-md transition"
+            >
+              ▶ ¡Jugar!
+            </button>
+          </div>
+        </div>
+
+        <!-- Pantalla de Fin de Partida -->
+        <div id="gameOverOverlay" class="hidden absolute inset-0 bg-[#4A3B32]/50 backdrop-blur-[2px] flex items-center justify-center p-4">
+          <div class="bg-crema rounded-3xl p-5 max-w-xs w-full text-center shadow-xl border-2 border-white">
+            <div class="text-4xl mb-1">🎉🐻🎂</div>
+            <h3 class="font-display text-2xl font-bold text-marron">¡Tiempo cumplido!</h3>
+            <p class="text-sm text-[#665448] mt-1">¡Gran partida en el bosque!</p>
+            <div class="my-3 bg-white rounded-2xl p-3 border border-arena">
+              <div class="text-xs uppercase font-bold text-[#7A685B]">Puntaje final</div>
+              <div id="finalScore" class="font-display text-3xl font-bold text-terracota">0</div>
+              <div id="newRecordBadge" class="hidden mt-1 inline-block bg-amber-100 text-amber-800 font-display text-xs px-2.5 py-0.5 rounded-full">
+                🏆 ¡Nuevo récord!
+              </div>
+            </div>
+            <button
+              type="button"
+              id="btnPlayAgain"
+              class="touch-btn w-full bg-bosque hover:bg-[#3F5B48] text-white font-display font-bold text-lg py-3 px-5 rounded-2xl shadow-md transition"
+            >
+              🔄 Jugar de nuevo
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Botones táctiles izquierda / derecha -->
+      <div class="mt-3 grid grid-cols-2 gap-3">
+        <button
+          type="button"
+          id="btnMoveLeft"
+          class="touch-btn bg-arena hover:bg-[#E4D5BF] text-marron font-display font-bold text-base sm:text-lg py-3 rounded-2xl shadow-sm border border-marron/15 flex items-center justify-center gap-2"
+        >
+          ⬅️ Izquierda
+        </button>
+        <button
+          type="button"
+          id="btnMoveRight"
+          class="touch-btn bg-arena hover:bg-[#E4D5BF] text-marron font-display font-bold text-base sm:text-lg py-3 rounded-2xl shadow-sm border border-marron/15 flex items-center justify-center gap-2"
+        >
+          Derecha ➡️
+        </button>
+      </div>
+
+      <!-- Leyenda de puntajes -->
+      <div class="mt-4 flex flex-wrap justify-center gap-1.5 text-[11px] sm:text-xs font-semibold text-[#6E5C50]">
+        <span class="bg-crema px-2.5 py-1 rounded-full border border-arena">🌲 +10</span>
+        <span class="bg-crema px-2.5 py-1 rounded-full border border-arena">🌰 +10</span>
+        <span class="bg-crema px-2.5 py-1 rounded-full border border-arena">🍃 +10</span>
+        <span class="bg-crema px-2.5 py-1 rounded-full border border-arena">🍓 +15</span>
+        <span class="bg-crema px-2.5 py-1 rounded-full border border-arena">🎂 +25</span>
+        <span class="bg-crema px-2.5 py-1 rounded-full border border-arena">🌧️ -10</span>
+        <span class="bg-crema px-2.5 py-1 rounded-full border border-arena">🪵 -10</span>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Pie de página -->
+  <footer class="text-center pb-10 px-4 text-sm text-[#7A685B]">
+    <p class="font-display text-base text-marron">¡Te esperamos para celebrar el primer año de Benicio! 🐻🌲</p>
+    <p class="text-xs mt-1">Domingo 03 de enero de 2027 · Gualeguaychú 2382, CABA</p>
+  </footer>
+
+  <!-- =========================================================
+       JAVASCRIPT AUTOCONTENIDO Y VERIFICADO
+       ========================================================= -->
+  <script>
+    /* =========================================================================
+       1. CONFIGURACIÓN EDITABLE
+       ========================================================================= */
+    const HERO_IMAGE_URL = "portada.jpg";
+    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyqzwyt50eSBzQI3v79iTG2fHMparFdeFzCDrh0I_RuQek3TpDZqcZ-S4WkpeyEwiFoiw/exec";
+    const AVATAR_BENICIO_URL = "benicio-avatar.png";
+
+    const FOTOS_BENICIO = [
+      { titulo: "Nacimiento", url: "mes0.jpg" },
+      { titulo: "Mes 1", url: "mes1.jpg" },
+      { titulo: "Mes 2", url: "" },
+      { titulo: "Mes 3", url: "" },
+      { titulo: "Mes 4", url: "" },
+      { titulo: "Mes 5", url: "" },
+      { titulo: "Mes 6", url: "" },
+      { titulo: "Mes 7", url: "" },
+      { titulo: "Mes 8", url: "" },
+      { titulo: "Mes 9", url: "" },
+      { titulo: "Mes 10", url: "" },
+      { titulo: "Mes 11", url: "" },
+      { titulo: "Mes 12 - ¡1 año!", url: "" }
+    ];
+
+    document.addEventListener("DOMContentLoaded", function () {
+
+      /* =======================================================================
+         2. IMAGEN DE PORTADA PERSONALIZADA
+         ======================================================================= */
+      (function initHeroImage() {
+        if (!HERO_IMAGE_URL || HERO_IMAGE_URL.trim() === "") return;
+        const container = document.getElementById("heroMediaContainer");
+        if (!container) return;
+
+        const img = document.createElement("img");
+        img.src = HERO_IMAGE_URL.trim();
+        img.alt = "Portada cumpleaños de 1 año de Benicio";
+        img.className = "w-full h-64 sm:h-72 object-cover block";
+        img.onerror = function () {
+          // Si falla la carga, se mantiene el SVG nórdico por defecto
+          img.remove();
+        };
+        img.onload = function () {
+          const svg = document.getElementById("heroSvg");
+          if (svg) svg.remove();
+        };
+        container.appendChild(img);
+      })();
+
+      /* =======================================================================
+         3. CUENTA REGRESIVA (Domingo 3 de enero de 2027, 13:00 hs Argentina)
+         ======================================================================= */
+      (function initCountdown() {
+        const targetTime = new Date("2027-01-03T13:00:00-03:00").getTime();
+        const elDays = document.getElementById("cd-days");
+        const elHours = document.getElementById("cd-hours");
+        const elMins = document.getElementById("cd-mins");
+        const elSecs = document.getElementById("cd-secs");
+        const grid = document.getElementById("countdownGrid");
+        const doneMsg = document.getElementById("countdownDoneMsg");
+
+        function pad(n) {
+          return String(n).padStart(2, "0");
+        }
+
+        function updateCountdown() {
+          const now = Date.now();
+          const diff = targetTime - now;
+
+          if (diff <= 0) {
+            if (grid) grid.classList.add("hidden");
+            if (doneMsg) doneMsg.classList.remove("hidden");
+            return false;
+          }
+
+          const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+          const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+          const mins = Math.floor((diff / (1000 * 60)) % 60);
+          const secs = Math.floor((diff / 1000) % 60);
+
+          if (elDays) elDays.textContent = pad(days);
+          if (elHours) elHours.textContent = pad(hours);
+          if (elMins) elMins.textContent = pad(mins);
+          if (elSecs) elSecs.textContent = pad(secs);
+          return true;
+        }
+
+        if (updateCountdown()) {
+          const timer = setInterval(function () {
+            if (!updateCountdown()) {
+              clearInterval(timer);
+            }
+          }, 1000);
+        }
+      })();
+
+      /* =======================================================================
+         4. FORMULARIO RSVP CON STEPPERS TÁCTILES
+         ======================================================================= */
+      (function initRsvp() {
+        const form = document.getElementById("rsvpForm");
+        const nombreInput = document.getElementById("nombre");
+        const nombreError = document.getElementById("nombreError");
+        const radios = document.querySelectorAll('input[name="asistencia"]');
+        const invitadosBox = document.getElementById("invitadosBox");
+        const acompanantesInput = document.getElementById("acompanantes");
+        const comentariosInput = document.getElementById("comentarios");
+
+        const adultosDisplay = document.getElementById("adultosDisplay");
+        const ninosDisplay = document.getElementById("ninosDisplay");
+        const totalResumen = document.getElementById("totalResumen");
+
+        const btnAdultosMinus = document.getElementById("btnAdultosMinus");
+        const btnAdultosPlus = document.getElementById("btnAdultosPlus");
+        const btnNinosMinus = document.getElementById("btnNinosMinus");
+        const btnNinosPlus = document.getElementById("btnNinosPlus");
+
+        const btnSubmit = document.getElementById("btnSubmitRsvp");
+        const successBox = document.getElementById("rsvpSuccess");
+        const successText = document.getElementById("rsvpSuccessText");
+        const previewNote = document.getElementById("rsvpPreviewNote");
+        const btnReset = document.getElementById("btnResetRsvp");
+
+        let adultosCount = 1;
+        let ninosCount = 0;
+
+        function updateCountersUI() {
+          adultosDisplay.textContent = String(adultosCount);
+          ninosDisplay.textContent = String(ninosCount);
+          const total = adultosCount + ninosCount;
+          totalResumen.textContent = total === 1 ? "Total: 1 persona" : `Total: ${total} personas`;
+        }
+
+        btnAdultosMinus.addEventListener("click", function () {
+          if (adultosCount > 1) {
+            adultosCount--;
+            updateCountersUI();
+          }
+        });
+        btnAdultosPlus.addEventListener("click", function () {
+          if (adultosCount < 15) {
+            adultosCount++;
+            updateCountersUI();
+          }
+        });
+        btnNinosMinus.addEventListener("click", function () {
+          if (ninosCount > 0) {
+            ninosCount--;
+            updateCountersUI();
+          }
+        });
+        btnNinosPlus.addEventListener("click", function () {
+          if (ninosCount < 15) {
+            ninosCount++;
+            updateCountersUI();
+          }
+        });
+
+        function getAsistenciaValue() {
+          const checked = document.querySelector('input[name="asistencia"]:checked');
+          return checked ? checked.value : "Confirmado";
+        }
+
+        function toggleInvitadosVisibility() {
+          if (getAsistenciaValue() === "No asiste") {
+            invitadosBox.classList.add("hidden");
+          } else {
+            invitadosBox.classList.remove("hidden");
+          }
+        }
+
+        radios.forEach(function (radio) {
+          radio.addEventListener("change", toggleInvitadosVisibility);
+        });
+
+        nombreInput.addEventListener("input", function () {
+          if (nombreInput.value.trim() !== "") {
+            nombreError.classList.add("hidden");
+          }
+        });
+
+        form.addEventListener("submit", async function (e) {
+          e.preventDefault();
+          const nombre = nombreInput.value.trim();
+          if (!nombre) {
+            nombreError.classList.remove("hidden");
+            nombreInput.focus();
+            return;
+          }
+
+          const asistencia = getAsistenciaValue();
+          const adultos = asistencia === "Confirmado" ? adultosCount : 0;
+          const ninos = asistencia === "Confirmado" ? ninosCount : 0;
+          const total = adultos + ninos;
+          const acompanantes = asistencia === "Confirmado" ? acompanantesInput.value.trim() : "";
+          const comentarios = comentariosInput.value.trim();
+
+          const payload = {
+            nombre,
+            asistencia,
+            adultos,
+            ninos,
+            total,
+            acompanantes,
+            comentarios
+          };
+
+          btnSubmit.disabled = true;
+          btnSubmit.innerHTML = "<span>⏳</span> Enviando...";
+
+          try {
+            if (GOOGLE_SCRIPT_URL && GOOGLE_SCRIPT_URL.trim() !== "") {
+              await fetch(GOOGLE_SCRIPT_URL.trim(), {
+                method: "POST",
+                mode: "no-cors",
+                headers: { "Content-Type": "text/plain;charset=utf-8" },
+                body: JSON.stringify(payload)
+              });
+              previewNote.classList.add("hidden");
+            } else {
+              // Modo vista previa sin URL configurada
+              await new Promise(function (resolve) { setTimeout(resolve, 450); });
+              previewNote.classList.remove("hidden");
+            }
+
+            form.classList.add("hidden");
+            successBox.classList.remove("hidden");
+            if (asistencia === "Confirmado") {
+              successText.textContent = `${nombre}, registramos tu confirmación (${total === 1 ? "1 persona" : total + " personas"}). ¡Te esperamos!`;
+            } else {
+              successText.textContent = `${nombre}, gracias por avisarnos. ¡Te vamos a extrañar!`;
+            }
+          } catch (err) {
+            console.error("Error al enviar RSVP:", err);
+            btnSubmit.disabled = false;
+            btnSubmit.innerHTML = "<span>💌</span> Reintentar envío";
+          }
+        });
+
+        btnReset.addEventListener("click", function () {
+          form.reset();
+          adultosCount = 1;
+          ninosCount = 0;
+          updateCountersUI();
+          toggleInvitadosVisibility();
+          btnSubmit.disabled = false;
+          btnSubmit.innerHTML = "<span>💌</span> Enviar confirmación";
+          successBox.classList.add("hidden");
+          form.classList.remove("hidden");
+        });
+
+        updateCountersUI();
+        toggleInvitadosVisibility();
+      })();
+
+      /* =======================================================================
+         5. CARRUSEL DE 13 FOTOS (FLEX + TRANSLATEX + SWIPE TÁCTIL)
+         ======================================================================= */
+      (function initCarousel() {
+        const viewport = document.getElementById("carouselViewport");
+        const track = document.getElementById("carouselTrack");
+        const btnPrev = document.getElementById("btnPrevPhoto");
+        const btnNext = document.getElementById("btnNextPhoto");
+        const indicator = document.getElementById("photoIndicator");
+        const progressBar = document.getElementById("photoProgressBar");
+
+        const totalSlides = FOTOS_BENICIO.length;
+        const iconosMes = ["👶", "🌲", "🐻", "🦊", "🦌", "🦝", "🍃", "🍓", "🌰", "🏔️", "🌲", "🎉", "🎂"];
+        let currentIndex = 0;
+
+        // Renderizar los 13 slides tipo Polaroid
+        track.innerHTML = FOTOS_BENICIO.map(function (foto, idx) {
+          const icon = iconosMes[idx % iconosMes.length];
+          const mediaHtml = foto.url && foto.url.trim() !== ""
+            ? `<img src="${foto.url.trim()}" alt="${foto.titulo}" class="w-full h-72 sm:h-80 object-cover rounded-xl bg-crema" loading="lazy" />`
+            : `<div class="w-full h-72 sm:h-80 rounded-xl bg-gradient-to-b from-celeste to-crema border border-arena flex flex-col items-center justify-center p-6 text-center">
+                 <div class="text-6xl mb-3">${icon}</div>
+                 <span class="inline-block bg-white/90 text-bosque font-display text-xs uppercase tracking-wider px-3 py-1 rounded-full border border-arena mb-2">
+                   Foto ${idx + 1} de ${totalSlides}
+                 </span>
+                 <p class="font-display text-xl font-bold text-marron">${foto.titulo}</p>
+                 <p class="text-xs text-[#7A685B] mt-1">Espacio listo para la foto de Benicio</p>
+               </div>`;
+
+          return `
+            <div class="carousel-slide">
+              <div class="bg-white rounded-2xl p-3 pb-4 border-2 border-arena shadow-polaroid max-w-sm mx-auto">
+                ${mediaHtml}
+                <div class="mt-3 text-center">
+                  <p class="font-display text-lg font-bold text-marron">${foto.titulo}</p>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        function updateCarousel() {
+          track.style.transform = `translateX(-${currentIndex * 100}%)`;
+          indicator.textContent = `${currentIndex + 1} / ${totalSlides}`;
+          progressBar.style.width = `${((currentIndex + 1) / totalSlides) * 100}%`;
+        }
+
+        function goNext() {
+          currentIndex = (currentIndex + 1) % totalSlides;
+          updateCarousel();
+        }
+
+        function goPrev() {
+          currentIndex = (currentIndex - 1 + totalSlides) % totalSlides;
+          updateCarousel();
+        }
+
+        btnNext.addEventListener("click", goNext);
+        btnPrev.addEventListener("click", goPrev);
+
+        // Soporte swipe táctil sin trabar el scroll vertical
+        let touchStartX = 0;
+        let touchStartY = 0;
+        let isHorizontalSwipe = null;
+
+        viewport.addEventListener("touchstart", function (e) {
+          if (e.touches.length !== 1) return;
+          touchStartX = e.touches[0].clientX;
+          touchStartY = e.touches[0].clientY;
+          isHorizontalSwipe = null;
+        }, { passive: true });
+
+        viewport.addEventListener("touchmove", function (e) {
+          if (e.touches.length !== 1) return;
+          const dx = e.touches[0].clientX - touchStartX;
+          const dy = e.touches[0].clientY - touchStartY;
+          if (isHorizontalSwipe === null && (Math.abs(dx) > 8 || Math.abs(dy) > 8)) {
+            isHorizontalSwipe = Math.abs(dx) > Math.abs(dy);
+          }
+        }, { passive: true });
+
+        viewport.addEventListener("touchend", function (e) {
+          if (!isHorizontalSwipe || e.changedTouches.length !== 1) return;
+          const dx = e.changedTouches[0].clientX - touchStartX;
+          if (dx < -40) {
+            goNext();
+          } else if (dx > 40) {
+            goPrev();
+          }
+          isHorizontalSwipe = null;
+        }, { passive: true });
+
+        updateCarousel();
+      })();
+
+      /* =======================================================================
+         6. MINI-JUEGO INTERACTIVO DE BENICIO (CANVAS + WEB AUDIO + LOCALSTORAGE)
+         ======================================================================= */
+      (function initGame() {
+        const container = document.getElementById("gameContainer");
+        const canvas = document.getElementById("gameCanvas");
+        const ctx = canvas.getContext("2d");
+
+        const hudScore = document.getElementById("hudScore");
+        const hudTime = document.getElementById("hudTime");
+        const hudBest = document.getElementById("hudBest");
+        const btnToggleSound = document.getElementById("btnToggleSound");
+        const soundIcon = document.getElementById("soundIcon");
+        const soundLabel = document.getElementById("soundLabel");
+
+        const startOverlay = document.getElementById("gameStartOverlay");
+        const overOverlay = document.getElementById("gameOverOverlay");
+        const btnStart = document.getElementById("btnStartGame");
+        const btnPlayAgain = document.getElementById("btnPlayAgain");
+        const finalScoreEl = document.getElementById("finalScore");
+        const newRecordBadge = document.getElementById("newRecordBadge");
+
+        const btnMoveLeft = document.getElementById("btnMoveLeft");
+        const btnMoveRight = document.getElementById("btnMoveRight");
+
+        const STORAGE_KEY = "benicio_bosque_best_v1";
+        let bestScore = parseInt(localStorage.getItem(STORAGE_KEY) || "0", 10) || 0;
+        hudBest.textContent = String(bestScore);
+
+        // Sonido con Web Audio API (sin archivos externos)
+        let soundEnabled = true;
+        let audioCtx = null;
+
+        function playTone(freq, duration, type) {
+          if (!soundEnabled) return;
+          try {
+            if (!audioCtx) {
+              const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+              if (!AudioContextClass) return;
+              audioCtx = new AudioContextClass();
+            }
+            if (audioCtx.state === "suspended") {
+              audioCtx.resume();
+            }
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = type || "sine";
+            osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+            gain.gain.setValueAtTime(0.12, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start();
+            osc.stop(audioCtx.currentTime + duration);
+          } catch (e) {
+            // Silencioso si el navegador restringe audio
+          }
+        }
+
+        btnToggleSound.addEventListener("click", function () {
+          soundEnabled = !soundEnabled;
+          soundIcon.textContent = soundEnabled ? "🔊" : "🔇";
+          soundLabel.textContent = soundEnabled ? "ON" : "OFF";
+        });
+
+        // Avatar opcional de Benicio
+        let avatarImg = null;
+        if (AVATAR_BENICIO_URL && AVATAR_BENICIO_URL.trim() !== "") {
+          const img = new Image();
+          img.onload = function () { avatarImg = img; };
+          img.src = AVATAR_BENICIO_URL.trim();
+        }
+
+        // Dimensiones lógicas del canvas
+        let width = 340;
+        let height = 380;
+
+        function resizeCanvas() {
+          const rect = container.getBoundingClientRect();
+          width = Math.max(260, Math.floor(rect.width));
+          height = Math.max(320, Math.floor(rect.height));
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          canvas.width = Math.floor(width * dpr);
+          canvas.height = Math.floor(height * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          player.y = height - 48;
+          player.x = Math.max(player.radius, Math.min(width - player.radius, player.x));
+        }
+
+        const ITEMS_CONFIG = [
+          { emoji: "🌲", points: 10, weight: 22 },
+          { emoji: "🌰", points: 10, weight: 22 },
+          { emoji: "🍃", points: 10, weight: 20 },
+          { emoji: "🍓", points: 15, weight: 14 },
+          { emoji: "🎂", points: 25, weight: 7 },
+          { emoji: "🌧️", points: -10, weight: 8 },
+          { emoji: "🪵", points: -10, weight: 7 }
+        ];
+        const totalWeight = ITEMS_CONFIG.reduce((acc, it) => acc + it.weight, 0);
+
+        function pickRandomItem() {
+          let r = Math.random() * totalWeight;
+          for (let i = 0; i < ITEMS_CONFIG.length; i++) {
+            r -= ITEMS_CONFIG[i].weight;
+            if (r <= 0) return ITEMS_CONFIG[i];
+          }
+          return ITEMS_CONFIG[0];
+        }
+
+        // Estado del juego
+        const player = { x: 170, y: 330, radius: 28, speed: 340 };
+        let items = [];
+        let popups = [];
+        let score = 0;
+        let timeLeft = 30;
+        let running = false;
+        let rafId = null;
+        let lastFrameTime = 0;
+        let spawnTimer = 0;
+
+        // Controles
+        const keys = { left: false, right: false };
+        let isDragging = false;
+
+        function setPlayerXFromClient(clientX) {
+          const rect = canvas.getBoundingClientRect();
+          const relX = clientX - rect.left;
+          player.x = Math.max(player.radius, Math.min(width - player.radius, relX));
+        }
+
+        canvas.addEventListener("pointerdown", function (e) {
+          if (!running) return;
+          isDragging = true;
+          setPlayerXFromClient(e.clientX);
+        });
+        canvas.addEventListener("pointermove", function (e) {
+          if (!running || !isDragging) return;
+          setPlayerXFromClient(e.clientX);
+        });
+        window.addEventListener("pointerup", function () {
+          isDragging = false;
+        });
+
+        // Teclado
+        window.addEventListener("keydown", function (e) {
+          if (e.key === "ArrowLeft" || e.key === "a" || e.key === "A") keys.left = true;
+          if (e.key === "ArrowRight" || e.key === "d" || e.key === "D") keys.right = true;
+        });
+        window.addEventListener("keyup", function (e) {
+          if (e.key === "ArrowLeft" || e.key === "a" || e.key === "A") keys.left = false;
+          if (e.key === "ArrowRight" || e.key === "d" || e.key === "D") keys.right = false;
+        });
+
+        // Botones táctiles
+        function bindHoldButton(btn, dir) {
+          const start = function (e) { e.preventDefault(); keys[dir] = true; };
+          const end = function (e) { e.preventDefault(); keys[dir] = false; };
+          btn.addEventListener("pointerdown", start);
+          btn.addEventListener("pointerup", end);
+          btn.addEventListener("pointerleave", end);
+          btn.addEventListener("pointercancel", end);
+        }
+        bindHoldButton(btnMoveLeft, "left");
+        bindHoldButton(btnMoveRight, "right");
+
+        function drawBackground() {
+          // Cielo y colinas suaves
+          const grad = ctx.createLinearGradient(0, 0, 0, height);
+          grad.addColorStop(0, "#E3F0F7");
+          grad.addColorStop(1, "#E3EEDB");
+          ctx.fillStyle = grad;
+          ctx.fillRect(0, 0, width, height);
+
+          // Montaña de fondo
+          ctx.fillStyle = "#C3D8E6";
+          ctx.beginPath();
+          ctx.moveTo(0, height - 70);
+          ctx.lineTo(width * 0.35, height - 170);
+          ctx.lineTo(width * 0.72, height - 70);
+          ctx.closePath();
+          ctx.fill();
+
+          ctx.fillStyle = "#B1CBD9";
+          ctx.beginPath();
+          ctx.moveTo(width * 0.45, height - 70);
+          ctx.lineTo(width * 0.82, height - 155);
+          ctx.lineTo(width, height - 70);
+          ctx.closePath();
+          ctx.fill();
+
+          // Suelo del bosque
+          ctx.fillStyle = "#8EAA86";
+          ctx.fillRect(0, height - 42, width, 42);
+          ctx.fillStyle = "#7A9B76";
+          ctx.fillRect(0, height - 42, width, 6);
+        }
+
+        function drawPlayer() {
+          const x = player.x;
+          const y = player.y;
+
+          // Sombra en el pasto
+          ctx.fillStyle = "rgba(92, 64, 51, 0.18)";
+          ctx.beginPath();
+          ctx.ellipse(x, y + 26, 26, 7, 0, 0, Math.PI * 2);
+          ctx.fill();
+
+          if (avatarImg) {
+            ctx.save();
+            ctx.beginPath();
+            ctx.arc(x, y, 25, 0, Math.PI * 2);
+            ctx.closePath();
+            ctx.clip();
+            ctx.drawImage(avatarImg, x - 25, y - 25, 50, 50);
+            ctx.restore();
+            ctx.strokeStyle = "#FFFFFF";
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.arc(x, y, 25, 0, Math.PI * 2);
+            ctx.stroke();
+          } else {
+            // Personaje Benicio con gorro de oso
+            ctx.fillStyle = "#9C6B43";
+            ctx.beginPath();
+            ctx.arc(x - 16, y - 16, 9, 0, Math.PI * 2);
+            ctx.arc(x + 16, y - 16, 9, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.fillStyle = "#9C6B43";
+            ctx.beginPath();
+            ctx.arc(x, y - 2, 23, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.fillStyle = "#FBE2C8";
+            ctx.beginPath();
+            ctx.arc(x, y + 2, 17, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Ojos y sonrisa
+            ctx.fillStyle = "#3D2B1F";
+            ctx.beginPath();
+            ctx.arc(x - 6, y, 2.5, 0, Math.PI * 2);
+            ctx.arc(x + 6, y, 2.5, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.strokeStyle = "#3D2B1F";
+            ctx.lineWidth = 2;
+            ctx.lineCap = "round";
+            ctx.beginPath();
+            ctx.arc(x, y + 5, 5, 0.15 * Math.PI, 0.85 * Math.PI);
+            ctx.stroke();
+          }
+
+          // Canasta de Benicio
+          ctx.fillStyle = "#D47A53";
+          ctx.beginPath();
+          ctx.roundRect(x - 22, y + 12, 44, 15, 6);
+          ctx.fill();
+          ctx.strokeStyle = "#5C4033";
+          ctx.lineWidth = 2;
+          ctx.stroke();
+        }
+
+        function drawFrame() {
+          drawBackground();
+
+          // Elementos cayendo
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.font = "30px sans-serif";
+          for (let i = 0; i < items.length; i++) {
+            const it = items[i];
+            ctx.fillText(it.emoji, it.x, it.y);
+          }
+
+          drawPlayer();
+
+          // Textos flotantes de puntaje
+          ctx.font = "bold 16px Fredoka, sans-serif";
+          for (let i = 0; i < popups.length; i++) {
+            const p = popups[i];
+            ctx.globalAlpha = Math.max(0, p.alpha);
+            ctx.fillStyle = p.points > 0 ? "#4E6E58" : "#BC613A";
+            ctx.fillText(p.points > 0 ? `+${p.points}` : `${p.points}`, p.x, p.y);
+          }
+          ctx.globalAlpha = 1;
+        }
+
+        function stopGame() {
+          running = false;
+          if (rafId !== null) {
+            cancelAnimationFrame(rafId);
+            rafId = null;
+          }
+          finalScoreEl.textContent = String(score);
+          if (score > bestScore) {
+            bestScore = score;
+            localStorage.setItem(STORAGE_KEY, String(bestScore));
+            hudBest.textContent = String(bestScore);
+            newRecordBadge.classList.remove("hidden");
+          } else {
+            newRecordBadge.classList.add("hidden");
+          }
+          overOverlay.classList.remove("hidden");
+          playTone(523, 0.18, "triangle");
+        }
+
+        function loop(timestamp) {
+          if (!running) return;
+          const dt = Math.min(0.05, (timestamp - lastFrameTime) / 1000);
+          lastFrameTime = timestamp;
+
+          // Actualizar tiempo
+          timeLeft -= dt;
+          if (timeLeft <= 0) {
+            timeLeft = 0;
+            hudTime.textContent = "0s";
+            drawFrame();
+            stopGame();
+            return;
+          }
+          hudTime.textContent = `${Math.ceil(timeLeft)}s`;
+
+          // Movimiento por teclado o botones
+          if (keys.left) player.x -= player.speed * dt;
+          if (keys.right) player.x += player.speed * dt;
+          player.x = Math.max(player.radius, Math.min(width - player.radius, player.x));
+
+          // Generar nuevos elementos
+          spawnTimer += dt;
+          if (spawnTimer >= 0.58) {
+            spawnTimer = 0;
+            const cfg = pickRandomItem();
+            items.push({
+              emoji: cfg.emoji,
+              points: cfg.points,
+              x: 24 + Math.random() * (width - 48),
+              y: -20,
+              vy: 135 + Math.random() * 95
+            });
+          }
+
+          // Actualizar elementos y colisiones
+          for (let i = items.length - 1; i >= 0; i--) {
+            const it = items[i];
+            it.y += it.vy * dt;
+
+            const dx = it.x - player.x;
+            const dy = it.y - player.y;
+            if (Math.hypot(dx, dy) < player.radius + 16) {
+              score = Math.max(0, score + it.points);
+              hudScore.textContent = String(score);
+              popups.push({ x: it.x, y: it.y - 10, points: it.points, alpha: 1 });
+              if (it.points > 0) {
+                playTone(it.points >= 25 ? 880 : 660, 0.1, "sine");
+              } else {
+                playTone(220, 0.15, "sawtooth");
+              }
+              items.splice(i, 1);
+              continue;
+            }
+
+            if (it.y > height + 30) {
+              items.splice(i, 1);
+            }
+          }
+
+          // Actualizar popups
+          for (let i = popups.length - 1; i >= 0; i--) {
+            popups[i].y -= 35 * dt;
+            popups[i].alpha -= 1.4 * dt;
+            if (popups[i].alpha <= 0) {
+              popups.splice(i, 1);
+            }
+          }
+
+          drawFrame();
+          rafId = requestAnimationFrame(loop);
+        }
+
+        function startGame() {
+          if (rafId !== null) {
+            cancelAnimationFrame(rafId);
+            rafId = null;
+          }
+          resizeCanvas();
+          items = [];
+          popups = [];
+          score = 0;
+          timeLeft = 30;
+          spawnTimer = 0;
+          player.x = width / 2;
+          keys.left = false;
+          keys.right = false;
+
+          hudScore.textContent = "0";
+          hudTime.textContent = "30s";
+          startOverlay.classList.add("hidden");
+          overOverlay.classList.add("hidden");
+
+          running = true;
+          lastFrameTime = performance.now();
+          playTone(440, 0.1, "sine");
+          rafId = requestAnimationFrame(loop);
+        }
+
+        btnStart.addEventListener("click", startGame);
+        btnPlayAgain.addEventListener("click", startGame);
+        window.addEventListener("resize", function () {
+          resizeCanvas();
+          if (!running) drawFrame();
+        });
+
+        resizeCanvas();
+        drawFrame();
+      })();
+
+    });
+  </script>
+</body>
+</html>
